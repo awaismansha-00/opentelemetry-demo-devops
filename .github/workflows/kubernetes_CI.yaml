@@ -1,0 +1,30 @@
+name: Kubernetes CI
+
+on:
+  pull_request:
+    paths:
+      - 'kubernetes/**'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Yamllint
+        run: pip install yamllint
+
+      - name: Run Yamllint
+        run: yamllint kubernetes/
+
+      - name: Install Kubeconform
+        run: |
+          curl -L https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz \
+            | tar xz
+          sudo mv kubeconform /usr/local/bin/
+
+      - name: Validate Kubernetes Manifests
+        run: |
+          find kubernetes -name "*.yaml" -exec kubeconform -strict {} \;
