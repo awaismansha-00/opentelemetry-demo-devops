@@ -4,6 +4,8 @@ Cloud-native deployment of the OpenTelemetry demo app on AWS EKS using Terraform
 
 ## Architecture overview
 
+![OpenTelemetry Demo AWS EKS Architecture Diagram](./architecture.png)
+
 ### Infrastructure (Terraform):
 - VPC with public and private subnets, Ineternet and NAT gateways.
 - EKS cluster with node groups, IAM roles for cluster & nodes.
